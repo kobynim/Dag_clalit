@@ -1,0 +1,33 @@
+{
+  "categories": [
+    {
+      "id": "infectious-diseases-adults",
+      "slug": "infectious-diseases-adults",
+      "title": "פרוטוקולים לטיפול במחלות זיהומיות - מבוגרים",
+      "subcategories": [
+        {
+          "id": "respiratory",
+          "slug": "respiratory",
+          "title": "דרכי הנשימה",
+          "pages": [
+            {
+              "slug": "community-acquired-pneumonia",
+              "title": "דלקת ריאות נרכשת בקהילה"
+            }
+          ]
+        },
+        {
+          "id": "renal-dosing",
+          "slug": "renal-dosing",
+          "title": "התאמת מינון לפי תפקוד כלייתי",
+          "pages": [
+            {
+              "slug": "renal-dose-adjustment-calculator",
+              "title": "מחשבון התאמת מינון לפי תפקוד כלייתי"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
