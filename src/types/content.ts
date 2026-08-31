@@ -15,6 +15,8 @@ export interface Category {
   slug: string;
   title: string;
   subcategories: Subcategory[];
+  /** Pages that sit directly under the category, with no subcategory tier. */
+  pages?: PageRef[];
 }
 
 export interface CategoriesTree {
@@ -24,6 +26,7 @@ export interface CategoriesTree {
 export interface PageFrontmatter {
   title: string;
   category: string;
+  /** Empty string means the page sits directly under the category (no subcategory tier). */
   subcategory: string;
   slug: string;
   updatedAt: string;

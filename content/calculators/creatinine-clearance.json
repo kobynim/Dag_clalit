@@ -1,5 +1,5 @@
 {
-  "id": "renal-dose-adjustment",
+  "id": "creatinine-clearance",
   "title": "מחשבון פינוי קריאטינין (Cockcroft-Gault) - לדוגמה בלבד",
   "description": "מחשבון לדוגמה בלבד להמחשת מנגנון המחשבונים הגנרי. יש לאמת קלינית לפני שימוש בפועל.",
   "fields": [

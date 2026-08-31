@@ -11,15 +11,20 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const { title, category, subcategory, slugHint } = body ?? {};
 
-  if (!title || !category || !subcategory) {
+  if (!title || !category) {
     return NextResponse.json(
-      { error: "יש למלא כותרת, קטגוריה ותת-קטגוריה" },
+      { error: "יש למלא כותרת וקטגוריה" },
       { status: 400 }
     );
   }
 
   try {
-    const page = await createPage({ title, category, subcategory, slugHint });
+    const page = await createPage({
+      title,
+      category,
+      subcategory: subcategory ?? "",
+      slugHint,
+    });
     return NextResponse.json(page, { status: 201 });
   } catch (err) {
     const message =

@@ -85,6 +85,29 @@ function CategoryNode({
       </button>
       {open && (
         <div className="mr-3 border-r border-slate-200 pr-2">
+          {(category.pages ?? []).length > 0 && (
+            <ul className="space-y-0.5 py-1">
+              {(category.pages ?? []).map((page) => {
+                const href = `/${category.slug}/${page.slug}`;
+                const active = pathname === href;
+                return (
+                  <li key={page.slug}>
+                    <Link
+                      href={href}
+                      onClick={onNavigate}
+                      className={`block rounded-lg px-3 py-1.5 text-sm ${
+                        active
+                          ? "bg-brand-100 font-medium text-brand-800"
+                          : "text-slate-600 hover:bg-slate-100"
+                      }`}
+                    >
+                      {page.title}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
           {category.subcategories.map((sub) => {
             const subActive = pathname.startsWith(`/${category.slug}/${sub.slug}`);
             return (

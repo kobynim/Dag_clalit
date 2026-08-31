@@ -53,26 +53,36 @@ export function findSubcategory(
   return category.subcategories.find((s) => s.slug === subcategorySlug);
 }
 
+/**
+ * Resolves a URL's path segments against the tree. A category can hold
+ * pages directly (no subcategory tier) as well as/instead of subcategories,
+ * so a 2-segment path is ambiguous: it may be a subcategory listing
+ * (/category/subcategory) or a page directly under a category
+ * (/category/page). This tries the subcategory first, then falls back to
+ * a direct page.
+ */
 export function resolvePath(
   tree: CategoriesTree,
   segments: string[]
 ): ResolvedPath {
-  const [categorySlug, subcategorySlug, pageSlug] = segments;
+  const [categorySlug, second, third] = segments;
   const category = categorySlug ? findCategory(tree, categorySlug) : undefined;
   if (!category) return {};
+  if (segments.length === 1) return { category };
 
-  const subcategory = subcategorySlug
-    ? findSubcategory(category, subcategorySlug)
-    : undefined;
-  if (subcategorySlug && !subcategory) return { category };
+  const subcategory = second ? findSubcategory(category, second) : undefined;
+  if (subcategory) {
+    if (segments.length === 2) return { category, subcategory };
+    const page = third ? subcategory.pages.find((p) => p.slug === third) : undefined;
+    return page ? { category, subcategory, page } : { category, subcategory };
+  }
 
-  const page =
-    pageSlug && subcategory
-      ? subcategory.pages.find((p) => p.slug === pageSlug)
-      : undefined;
-  if (pageSlug && !page) return { category, subcategory };
+  if (segments.length === 2) {
+    const directPage = category.pages?.find((p) => p.slug === second);
+    return directPage ? { category, page: directPage } : { category };
+  }
 
-  return { category, subcategory, page };
+  return { category };
 }
 
 export async function addCategory(title: string): Promise<Category> {
@@ -103,6 +113,7 @@ export async function addSubcategory(
   return subcategory;
 }
 
+/** subcategorySlug === "" means the page sits directly under the category. */
 export async function addPageRef(
   categorySlug: string,
   subcategorySlug: string,
@@ -111,6 +122,14 @@ export async function addPageRef(
   const tree = await getCategoriesTree();
   const category = findCategory(tree, categorySlug);
   if (!category) throw new Error("קטגוריה לא נמצאה");
+
+  if (!subcategorySlug) {
+    category.pages = (category.pages ?? []).filter((p) => p.slug !== page.slug);
+    category.pages.push(page);
+    await saveCategoriesTree(tree);
+    return;
+  }
+
   const subcategory = findSubcategory(category, subcategorySlug);
   if (!subcategory) throw new Error("תת-קטגוריה לא נמצאה");
   subcategory.pages = subcategory.pages.filter((p) => p.slug !== page.slug);
@@ -126,6 +145,13 @@ export async function removePageRef(
   const tree = await getCategoriesTree();
   const category = findCategory(tree, categorySlug);
   if (!category) return;
+
+  if (!subcategorySlug) {
+    category.pages = (category.pages ?? []).filter((p) => p.slug !== pageSlug);
+    await saveCategoriesTree(tree);
+    return;
+  }
+
   const subcategory = findSubcategory(category, subcategorySlug);
   if (!subcategory) return;
   subcategory.pages = subcategory.pages.filter((p) => p.slug !== pageSlug);
@@ -140,8 +166,12 @@ export async function renamePageRef(
 ): Promise<void> {
   const tree = await getCategoriesTree();
   const category = findCategory(tree, categorySlug);
-  const subcategory = category && findSubcategory(category, subcategorySlug);
-  const page = subcategory?.pages.find((p) => p.slug === pageSlug);
+  if (!category) return;
+
+  const page = subcategorySlug
+    ? findSubcategory(category, subcategorySlug)?.pages.find((p) => p.slug === pageSlug)
+    : category.pages?.find((p) => p.slug === pageSlug);
+
   if (page) {
     page.title = newTitle;
     await saveCategoriesTree(tree);

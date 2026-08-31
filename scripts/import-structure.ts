@@ -13,16 +13,22 @@
  *
  * Supported input formats (auto-detected by file extension):
  *
+ * A category may have pages directly under it with no subcategory tier
+ * (common for flat menus) - just omit/empty "subcategory" in the flat row
+ * format, or use a category-level "pages" array in the nested format.
+ *
  * 1) data/source-structure.json - either:
- *    a) a flat list of rows:
+ *    a) a flat list of rows (subcategory optional):
  *       [
  *         { "category": "קטגוריה א", "subcategory": "תת-קטגוריה", "page": "כותרת דף" },
+ *         { "category": "קטגוריה ב", "page": "דף ישירות תחת הקטגוריה" },
  *         ...
  *       ]
  *    b) a nested tree (titles only, no slugs needed):
  *       [
  *         {
  *           "title": "קטגוריה א",
+ *           "pages": ["דף ישירות תחת הקטגוריה"],
  *           "subcategories": [
  *             { "title": "תת-קטגוריה", "pages": ["כותרת דף 1", "כותרת דף 2"] }
  *           ]
@@ -30,7 +36,8 @@
  *       ]
  *
  * 2) data/source-structure.txt - indentation-based outline, 2 spaces (or 1
- *    tab) per level, exactly 3 levels (category / subcategory / page title):
+ *    tab) per level, exactly 3 levels (category / subcategory / page title).
+ *    For a flat category with no subcategories, use the JSON format instead.
  *
  *    פרוטוקולים לטיפול במחלות זיהומיות - מבוגרים
  *      דרכי הנשימה
@@ -76,6 +83,7 @@ interface Category {
   slug: string;
   title: string;
   subcategories: Subcategory[];
+  pages?: PageRef[];
 }
 interface CategoriesTree {
   categories: Category[];
@@ -111,6 +119,9 @@ async function readRowsFromJson(raw: string): Promise<Row[]> {
   const rows: Row[] = [];
   for (const cat of data) {
     const categoryTitle = String(cat.title ?? "").trim();
+    for (const pageTitle of cat.pages ?? []) {
+      rows.push({ category: categoryTitle, subcategory: "", page: String(pageTitle).trim() });
+    }
     for (const sub of cat.subcategories ?? []) {
       const subcategoryTitle = String(sub.title ?? "").trim();
       for (const pageTitle of sub.pages ?? []) {
@@ -169,15 +180,24 @@ async function loadExistingTree(): Promise<CategoriesTree> {
   }
 }
 
+/** row.subcategory === "" means the page sits directly under the category. */
 function mergeRowsIntoTree(tree: CategoriesTree, rows: Row[]): CategoriesTree {
   for (const row of rows) {
-    if (!row.category || !row.subcategory || !row.page) continue;
+    if (!row.category || !row.page) continue;
 
     let category = tree.categories.find((c) => c.title === row.category);
     if (!category) {
       const slug = slugify(row.category);
       category = { id: slug, slug, title: row.category, subcategories: [] };
       tree.categories.push(category);
+    }
+
+    if (!row.subcategory) {
+      category.pages = category.pages ?? [];
+      if (!category.pages.some((p) => p.title === row.page)) {
+        category.pages.push({ slug: slugify(row.page), title: row.page });
+      }
+      continue;
     }
 
     let subcategory = category.subcategories.find((s) => s.title === row.subcategory);
@@ -199,32 +219,39 @@ async function writePageSkeletons(tree: CategoriesTree): Promise<number> {
   await fs.mkdir(PAGES_DIR, { recursive: true });
   let created = 0;
 
+  async function writeOne(page: PageRef, categorySlug: string, subcategorySlug: string) {
+    const filePath = path.join(PAGES_DIR, `${page.slug}.md`);
+    try {
+      await fs.access(filePath);
+      return; // already exists - never overwrite
+    } catch {
+      // does not exist yet, create it
+    }
+
+    const frontmatter = [
+      "---",
+      `title: "${page.title.replace(/"/g, '\\"')}"`,
+      `category: "${categorySlug}"`,
+      `subcategory: "${subcategorySlug}"`,
+      `slug: "${page.slug}"`,
+      `updatedAt: "${new Date().toISOString()}"`,
+      "tags: []",
+      "---",
+      "",
+      "",
+    ].join("\n");
+
+    await fs.writeFile(filePath, frontmatter, "utf-8");
+    created++;
+  }
+
   for (const category of tree.categories) {
+    for (const page of category.pages ?? []) {
+      await writeOne(page, category.slug, "");
+    }
     for (const subcategory of category.subcategories) {
       for (const page of subcategory.pages) {
-        const filePath = path.join(PAGES_DIR, `${page.slug}.md`);
-        try {
-          await fs.access(filePath);
-          continue; // already exists - never overwrite
-        } catch {
-          // does not exist yet, create it
-        }
-
-        const frontmatter = [
-          "---",
-          `title: "${page.title.replace(/"/g, '\\"')}"`,
-          `category: "${category.slug}"`,
-          `subcategory: "${subcategory.slug}"`,
-          `slug: "${page.slug}"`,
-          `updatedAt: "${new Date().toISOString()}"`,
-          "tags: []",
-          "---",
-          "",
-          "",
-        ].join("\n");
-
-        await fs.writeFile(filePath, frontmatter, "utf-8");
-        created++;
+        await writeOne(page, category.slug, subcategory.slug);
       }
     }
   }

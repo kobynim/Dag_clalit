@@ -62,8 +62,8 @@ export function NewPageDialog({ onClose }: { onClose: () => void }) {
         });
         if (!res.ok) throw new Error((await res.json()).error);
       } else {
-        if (!categorySlug || !subcategorySlug) {
-          throw new Error("יש לבחור קטגוריה ותת-קטגוריה");
+        if (!categorySlug) {
+          throw new Error("יש לבחור קטגוריה");
         }
         const res = await fetch("/api/pages", {
           method: "POST",
@@ -72,7 +72,10 @@ export function NewPageDialog({ onClose }: { onClose: () => void }) {
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
-        router.push(`/${categorySlug}/${subcategorySlug}/${data.frontmatter.slug}`);
+        const pathSuffix = subcategorySlug
+          ? `${subcategorySlug}/${data.frontmatter.slug}`
+          : data.frontmatter.slug;
+        router.push(`/${categorySlug}/${pathSuffix}`);
       }
       router.refresh();
       onClose();
@@ -139,6 +142,7 @@ export function NewPageDialog({ onClose }: { onClose: () => void }) {
                 onChange={(e) => setSubcategorySlug(e.target.value)}
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-base"
               >
+                <option value="">(ללא תת-קטגוריה)</option>
                 {selectedCategory?.subcategories.map((s) => (
                   <option key={s.slug} value={s.slug}>
                     {s.title}

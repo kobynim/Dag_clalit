@@ -37,11 +37,18 @@ content/
 
 ## ייבוא מבנה תוכן קיים (שלב 0)
 
-אם יש לכם רשימת קטגוריות/תתי-קטגוריות/כותרות דפים קיימת:
+עץ הקטגוריות הראשוני כבר יובא (12 קטגוריות, 70 דפים) מתוך מבנה הניווט
+הקיים באתר הישן - **רק כותרות והיררכיה, ללא תוכן קליני, HTML או עיצוב**.
+כל דף נוצר כשלד ריק (frontmatter בלבד) שממתין להשלמת התוכן במצב עריכה.
+
+לייבוא/עדכון נוסף של קטגוריות/תתי-קטגוריות/כותרות דפים בעתיד:
 
 1. שימו את הקובץ בנתיב `data/source-structure.json` (ראו דוגמה בקובץ
    `data/source-structure.example.json`) או `data/source-structure.txt`
    (מבנה מודגש-הזחה - ראו הערות בראש `scripts/import-structure.ts`).
+   קטגוריה יכולה להכיל דפים ישירות (בלי תת-קטגוריה) - פשוט השאירו את שדה
+   ה-`subcategory` ריק/חסר בפורמט ה-JSON השטוח, או השתמשו במפתח `pages`
+   ברמת הקטגוריה בפורמט המקונן.
 2. הריצו:
    ```bash
    npm run import-structure
@@ -78,12 +85,17 @@ EDIT_SESSION_SECRET=some-random-long-string
 ## מחשבונים אינטראקטיביים
 
 כל מחשבון מוגדר כקובץ JSON תחת `content/calculators/<id>.json`, ללא צורך
-בכתיבת קוד. מבנה לדוגמה נמצא ב-`content/calculators/renal-dose-adjustment.json`.
+בכתיבת קוד. מבנה לדוגמה (Cockcroft-Gault, **לצורך הדגמה בלבד - יש לאמת
+קלינית**) נמצא ב-`content/calculators/creatinine-clearance.json` ומשובץ
+בדף "Creatinine Clearance" תחת קטגוריית "מחשבונים קליניים". שאר דפי
+המחשבונים (Vancomycin Dosing, CURB-65 וכו') נוצרו כשלד ריק וממתינים
+להגדרת מחשבון + קישור אליו.
+
 כדי לשבץ מחשבון בתוך דף הנחיה, הוסיפו לשדה `calculator` ב-frontmatter של הדף
 את ה-`id` של קובץ המחשבון:
 
 ```yaml
-calculator: "renal-dose-adjustment"
+calculator: "creatinine-clearance"
 ```
 
 נוסחת החישוב (`formula`) מוערכת על ידי מפענח נוסחאות בטוח (ללא `eval`),

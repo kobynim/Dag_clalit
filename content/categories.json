@@ -1,31 +1,388 @@
 {
   "categories": [
     {
-      "id": "infectious-diseases-adults",
-      "slug": "infectious-diseases-adults",
-      "title": "פרוטוקולים לטיפול במחלות זיהומיות - מבוגרים",
+      "id": "מחלות-זיהומיות-ספציפיות-קורונה-שעלת",
+      "slug": "מחלות-זיהומיות-ספציפיות-קורונה-שעלת",
+      "title": "מחלות זיהומיות ספציפיות (קורונה, שעלת)",
+      "subcategories": [],
+      "pages": [
+        {
+          "slug": "covid-19-קוביד-19-קורונה",
+          "title": "Covid 19- קוביד 19- קורונה"
+        },
+        {
+          "slug": "שעלת-pertussis",
+          "title": "שעלת- Pertussis"
+        }
+      ]
+    },
+    {
+      "id": "פרוטוקולים-לטיפול-במחלות-זיהומיות-מבוגרים",
+      "slug": "פרוטוקולים-לטיפול-במחלות-זיהומיות-מבוגרים",
+      "title": "פרוטוקולים לטיפול במחלות זיהומיות- מבוגרים",
       "subcategories": [
         {
-          "id": "respiratory",
-          "slug": "respiratory",
+          "id": "דרכי-הנשימה",
+          "slug": "דרכי-הנשימה",
           "title": "דרכי הנשימה",
           "pages": [
             {
-              "slug": "community-acquired-pneumonia",
-              "title": "דלקת ריאות נרכשת בקהילה"
+              "slug": "ברונכיטיס-חדה-acute-bronchitis",
+              "title": "ברונכיטיס חדה – Acute Bronchitis"
+            },
+            {
+              "slug": "דלקת-ריאות-נרכשת-בקהילה-pneumonia-cap-community-aquired",
+              "title": "דלקת ריאות נרכשת בקהילה – Pneumonia (CAP) Community Aquired"
+            },
+            {
+              "slug": "התלקחות-ברונכיטיס-כרונית-במבוגרים-copd-exacerbation",
+              "title": "התלקחות ברונכיטיס כרונית במבוגרים – COPD exacerbation"
+            },
+            {
+              "slug": "דלקת-גרון-acute-follicular-tonsillitis",
+              "title": "דלקת גרון – Acute Follicular Tonsillitis"
+            },
+            {
+              "slug": "דלקות-גרון-חוזרות-עם-משטח-חיובי",
+              "title": "דלקות גרון חוזרות – עם משטח חיובי"
+            },
+            {
+              "slug": "סינוסיטיס-חיידקית-חדה-acute-bacterial-sinusitis",
+              "title": "סינוסיטיס חיידקית חדה – Acute Bacterial sinusitis"
+            },
+            {
+              "slug": "דלקת-אוזן-תיכונה-חדה-דאת-ח-acute-otitis-media",
+              "title": "דלקת אוזן תיכונה חדה (דאת\"ח) – Acute Otitis Media"
+            },
+            {
+              "slug": "הצטננות-common-cold-rhinosinusitis",
+              "title": "הצטננות – Common Cold (Rhinosinusitis)"
+            },
+            {
+              "slug": "שפעת-עדכון-8-2026",
+              "title": "שפעת – עדכון 8.2026"
+            },
+            {
+              "slug": "שעלת-pertussis",
+              "title": "שעלת- Pertussis"
             }
           ]
         },
         {
-          "id": "renal-dosing",
-          "slug": "renal-dosing",
-          "title": "התאמת מינון לפי תפקוד כלייתי",
+          "id": "רקמות-רכות",
+          "slug": "רקמות-רכות",
+          "title": "רקמות רכות",
           "pages": [
             {
-              "slug": "renal-dose-adjustment-calculator",
-              "title": "מחשבון התאמת מינון לפי תפקוד כלייתי"
+              "slug": "צלוליטיס-ואריזפלס-מסטיטיס-cellulitis-and-erysipelas-mastitis",
+              "title": "צלוליטיס ואריזפלס, מסטיטיס – Cellulitis and Erysipelas, mastitis"
+            },
+            {
+              "slug": "פטרת-ציפורניים-onychomycosis",
+              "title": "פטרת ציפורניים- Onychomycosis"
+            },
+            {
+              "slug": "טיפול-ברגל-סוכרתית-diabetic-foot",
+              "title": "טיפול ברגל סוכרתית – Diabetic foot"
+            },
+            {
+              "slug": "פצעים-עוריים-furunculosis",
+              "title": "פצעים עוריים – Furunculosis"
+            },
+            {
+              "slug": "שלבקת-חוגרת-herpes-zoster",
+              "title": "שלבקת חוגרת – Herpes zoster"
+            },
+            {
+              "slug": "זיהום-בהרפס-סימפלקס-herpes-simplex-virus-hsv",
+              "title": "זיהום בהרפס סימפלקס -Herpes Simplex Virus (HSV)"
+            },
+            {
+              "slug": "נשיכות-כלב-חתול-או-אדם-יונקים",
+              "title": "נשיכות כלב, חתול או אדם (יונקים)"
             }
           ]
+        },
+        {
+          "id": "דרכי-השתן",
+          "slug": "דרכי-השתן",
+          "title": "דרכי השתן",
+          "pages": [
+            {
+              "slug": "זיהומים-בדרכי-השתן-הגדרות-חדשות-2025",
+              "title": "זיהומים בדרכי השתן – הגדרות חדשות 2025"
+            },
+            {
+              "slug": "בקטריאוריה-אסימפטומטית-asymptomatic-bacteriuria",
+              "title": "בקטריאוריה אסימפטומטית – Asymptomatic bacteriuria"
+            },
+            {
+              "slug": "uncomplicated-urinary-tract-infection-uuti-cystitis",
+              "title": "Uncomplicated urinary tract infection (uUTI) – Cystitis"
+            },
+            {
+              "slug": "complicated-uti-cuti-pyelonephritis",
+              "title": "complicated UTI (cUTI) – Pyelonephritis"
+            }
+          ]
+        },
+        {
+          "id": "מערכת-העיכול",
+          "slug": "מערכת-העיכול",
+          "title": "מערכת העיכול",
+          "pages": [
+            {
+              "slug": "שלשול-זיהומי-infectious-diarrhea",
+              "title": "שלשול זיהומי – Infectious Diarrhea"
+            },
+            {
+              "slug": "שלשול-עקב-כלוסטרידיום-דפיצילה-pseudomembranous-colitis-clostridium-difficile",
+              "title": "שלשול עקב כלוסטרידיום דפיצילה – Pseudomembranous Colitis – Clostridium Difficile"
+            },
+            {
+              "slug": "h-pylori-במרפאה-ראשונית",
+              "title": "H. pylori במרפאה ראשונית"
+            }
+          ]
+        },
+        {
+          "id": "std-מחלות-המועברות-במגע-מיני",
+          "slug": "std-מחלות-המועברות-במגע-מיני",
+          "title": "STD - מחלות המועברות במגע מיני",
+          "pages": [
+            {
+              "slug": "אורטריטיס-urethritis",
+              "title": "אורטריטיס Urethritis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "פרוטוקולים-לטיפול-במחלות-זיהומיות-ילדים",
+      "slug": "פרוטוקולים-לטיפול-במחלות-זיהומיות-ילדים",
+      "title": "פרוטוקולים לטיפול במחלות זיהומיות- ילדים",
+      "subcategories": [],
+      "pages": [
+        {
+          "slug": "גסטרואנטריטיס-חדה-בילדים-acute-gastroenteritis",
+          "title": "גסטרואנטריטיס חדה בילדים – Acute Gastroenteritis"
+        },
+        {
+          "slug": "דלקת-ריאות-בילדים-pneumonia",
+          "title": "דלקת ריאות בילדים – Pneumonia"
+        },
+        {
+          "slug": "זיהומים-בדרכי-שתן-בילדים-uti-urinary-tract-infection",
+          "title": "זיהומים בדרכי שתן בילדים – UTI- Urinary tract infection"
+        },
+        {
+          "slug": "נשיכת-כלב-או-חתול-ובעלי-חיים-אחרים-יונקים-בילדים",
+          "title": "נשיכת כלב או חתול ובעלי חיים אחרים (יונקים) בילדים"
+        },
+        {
+          "slug": "זיהומים-ברקמות-רכות-בילדים-soft-tissue-infection-mild-cellulitis-impetigo",
+          "title": "זיהומים ברקמות רכות בילדים – Soft Tissue Infection – Mild Cellulitis, Impetigo"
+        },
+        {
+          "slug": "דלקת-לוע-ושקדים-בילדים-tonsillo-pharyngitis-gas-group-a-streptococcus",
+          "title": "דלקת לוע ושקדים בילדים – Tonsillo-pharyngitis – GAS (Group A Streptococcus)"
+        },
+        {
+          "slug": "דלקת-אוזן-תיכונה-חדה-בילדים-acute-otitis-media-aom",
+          "title": "דלקת אוזן תיכונה חדה בילדים – Acute Otitis Media AOM"
+        },
+        {
+          "slug": "מצב-לאחר-כריתת-טחול-בילדים-splenectomy",
+          "title": "מצב לאחר כריתת טחול בילדים – Splenectomy"
+        },
+        {
+          "slug": "שעלת-pertussis",
+          "title": "שעלת- Pertussis"
+        }
+      ]
+    },
+    {
+      "id": "תרופות-התאמת-מינון-לתפקוד-כלייתי",
+      "slug": "תרופות-התאמת-מינון-לתפקוד-כלייתי",
+      "title": "תרופות- התאמת מינון לתפקוד כלייתי",
+      "subcategories": [],
+      "pages": [
+        {
+          "slug": "benzathine-penicillin-durabiotic",
+          "title": "Benzathine penicillin (Durabiotic)"
+        },
+        {
+          "slug": "clarithromycin-karin-klacid",
+          "title": "Clarithromycin (Karin, Klacid)"
+        },
+        {
+          "slug": "acyclovir-zovirax",
+          "title": "Acyclovir (zovirax)"
+        },
+        {
+          "slug": "amoxicillin-moxypen",
+          "title": "Amoxicillin (Moxypen)"
+        },
+        {
+          "slug": "amoxicillin-clavulanate-augmentin",
+          "title": "Amoxicillin / Clavulanate (Augmentin)"
+        },
+        {
+          "slug": "cephalexin-ceforal",
+          "title": "Cephalexin (Ceforal)"
+        },
+        {
+          "slug": "ciprofloxacin-ciprogis",
+          "title": "Ciprofloxacin (Ciprogis)"
+        },
+        {
+          "slug": "levofloxacin-tavanic",
+          "title": "Levofloxacin (Tavanic)"
+        },
+        {
+          "slug": "nitrofurantoin-macrodantin",
+          "title": "Nitrofurantoin (Macrodantin)"
+        },
+        {
+          "slug": "ofloxacin-oflodex-tarivid",
+          "title": "Ofloxacin (Oflodex, Tarivid)"
+        },
+        {
+          "slug": "oseltamivir-tamiflu",
+          "title": "Oseltamivir (Tamiflu)"
+        },
+        {
+          "slug": "roxithromycin-rulid-roxo",
+          "title": "Roxithromycin (Rulid, Roxo)"
+        },
+        {
+          "slug": "trimethoprim-sulfamethoxazole-resprim",
+          "title": "Trimethoprim-Sulfamethoxazole (Resprim)"
+        },
+        {
+          "slug": "valacyclovir-valtrex",
+          "title": "Valacyclovir (Valtrex)"
+        },
+        {
+          "slug": "cefuroxime-zinnat",
+          "title": "Cefuroxime (Zinnat)"
+        }
+      ]
+    },
+    {
+      "id": "חיסונים",
+      "slug": "חיסונים",
+      "title": "חיסונים",
+      "subcategories": [],
+      "pages": [
+        {
+          "slug": "חיסון-כנגד-covid-19",
+          "title": "חיסון כנגד COVID-19"
+        },
+        {
+          "slug": "הנחיות-חיסוני-שגרה-קישור-למשרד-הבריאות",
+          "title": "הנחיות חיסוני שגרה- קישור למשרד הבריאות"
+        },
+        {
+          "slug": "חיסון-נגד-הרפס-זוסטר-herpes-zoster-shingrix",
+          "title": "חיסון נגד הרפס זוסטר (Herpes Zoster) – Shingrix"
+        },
+        {
+          "slug": "חיסון-שפעת-לעונת-2026-2027",
+          "title": "חיסון שפעת לעונת 2026-2027"
+        },
+        {
+          "slug": "חיסון-טטנוס",
+          "title": "חיסון טטנוס"
+        },
+        {
+          "slug": "חיסון-כנגד-פנאומוקוק-במבוגרים",
+          "title": "חיסון כנגד פנאומוקוק במבוגרים"
+        },
+        {
+          "slug": "חיסון-כנגד-נגיף-הפפילומה-עדכון-8-2026",
+          "title": "חיסון כנגד נגיף הפפילומה- עדכון 8.2026"
+        },
+        {
+          "slug": "חיסון-כנגד-חיידק-המנינגוקוק-neisseria-meningitidis",
+          "title": "חיסון כנגד חיידק המנינגוקוק- (Neisseria meningitidis)"
+        },
+        {
+          "slug": "הנחיות-לחיסון-עקב-כריתת-טחול-או-מצבי-אספלניה",
+          "title": "הנחיות לחיסון עקב כריתת טחול (או מצבי אספלניה)"
+        },
+        {
+          "slug": "הנחיות-לחיסון-חולים-אונקולוגיים-או-המטואונקולוגיים-שאינם-מושתלי-מח-עצם",
+          "title": "הנחיות לחיסון חולים אונקולוגיים או המטואונקולוגיים שאינם מושתלי מח עצם"
+        },
+        {
+          "slug": "חיסונים-לגברים-המקיימים-יחסי-מין-עם-גברים",
+          "title": "חיסונים לגברים המקיימים יחסי מין עם גברים"
+        },
+        {
+          "slug": "חיסון-כנגד-rsv",
+          "title": "חיסון כנגד RSV"
+        }
+      ]
+    },
+    {
+      "id": "אחר-רפואת-שיניים-מניעת-אנדוקרדיטיס",
+      "slug": "אחר-רפואת-שיניים-מניעת-אנדוקרדיטיס",
+      "title": "אחר (רפואת שיניים, מניעת אנדוקרדיטיס)",
+      "subcategories": [],
+      "pages": [
+        {
+          "slug": "מניעת-דלקת-זיהומית-של-קרום-הלב-prevention-of-infective-endocarditis",
+          "title": "מניעת דלקת זיהומית של קרום הלב- Prevention of Infective Endocarditis"
+        },
+        {
+          "slug": "רפואת-שיניים",
+          "title": "רפואת שיניים"
+        }
+      ]
+    },
+    {
+      "id": "ניירות-עמדה-של-איגודים-מקצועיים-והנחיות-משרד-הבריאות",
+      "slug": "ניירות-עמדה-של-איגודים-מקצועיים-והנחיות-משרד-הבריאות",
+      "title": "ניירות עמדה של איגודים מקצועיים והנחיות משרד הבריאות",
+      "subcategories": [],
+      "pages": [
+        {
+          "slug": "ניירות-עמדה-של-איגודים-מקצועיים-והנחיות-משרד-הבריאות",
+          "title": "ניירות עמדה של איגודים מקצועיים והנחיות משרד הבריאות"
+        }
+      ]
+    },
+    {
+      "id": "מחשבונים-קליניים",
+      "slug": "מחשבונים-קליניים",
+      "title": "מחשבונים קליניים",
+      "subcategories": [],
+      "pages": [
+        {
+          "slug": "creatinine-clearance",
+          "title": "Creatinine Clearance"
+        },
+        {
+          "slug": "vancomycin-dosing",
+          "title": "Vancomycin Dosing"
+        },
+        {
+          "slug": "vancomycin-dose-adjustment-by-drug-level",
+          "title": "Vancomycin Dose Adjustment by drug level"
+        },
+        {
+          "slug": "once-daily-dosing-odd-aminoglycosides",
+          "title": "Once Daily Dosing (ODD) Aminoglycosides"
+        },
+        {
+          "slug": "aminoglycosides-dose-adjustment-by-drug-level",
+          "title": "Aminoglycosides dose adjustment by drug level"
+        },
+        {
+          "slug": "curb-65",
+          "title": "CURB-65"
         }
       ]
     }
